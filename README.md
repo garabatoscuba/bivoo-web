@@ -1,3 +1,3 @@
 # Bivoo
 
-La página de Bivoo: el mapa, para abrirlo en el navegador, y las aplicaciones de Android y Windows.
+La página de Bivoo y las aplicaciones de Android y Windows. El mapa se abre en las aplicaciones, entrando.
