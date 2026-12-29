@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bivoo</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101319;color:#ECEEF1;font:400 18px/1.45 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
+main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,3.4vh,34px) clamp(16px,4vw,56px)}
+.a{margin:0;color:#A3A9B3;font-size:clamp(16px,1.7vw,20px);text-align:center;text-wrap:balance}
+#f{align-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .28em;font-size:clamp(33px,5.3vw,92px);line-height:1.22;font-weight:500;letter-spacing:-.02em}
+#f button{padding:0 .06em;color:#7F8794;font-weight:500;transition:color .45s,transform .6s cubic-bezier(.2,.8,.2,1),text-shadow .6s;transform-origin:50% 72%}
+#f button:hover{color:#C3C8D0}#f button.si{color:#FFD45C;transform:scale(1.2);text-shadow:0 0 .5em #ffb43a66;margin:0 .1em}#f.on button:not(.si){color:#626977}#f button.ya:not(.si){text-decoration:underline;text-decoration-color:#FFD45C88;text-decoration-thickness:.05em;text-underline-offset:.16em}
+#q{min-height:7.4em;text-align:center;max-width:760px;margin:0 auto;display:grid;align-content:start;justify-items:center;gap:6px}#q b{font-size:clamp(21px,2.5vw,32px);line-height:1.25;font-weight:600;text-wrap:balance}#q span{color:#C3C8D0;font-size:clamp(16px,1.5vw,19px);text-wrap:balance}
+#q>*{animation:e .6s both}@keyframes e{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){#q>*{animation:none}#f button{transition:none}}
+.p{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;color:#A3A9B3;font-size:16px}#o{min-height:44px;padding:0 20px;border:1.5px solid #6b7280;border-radius:999px;font-weight:600;color:#ECEEF1}#o:hover{border-color:#fff}[hidden]{display:none!important}</style></head>
+<body><main><p class="a">Una sola frase. Toca la que quieras decir más fuerte.</p><div id="f"></div><div><div id="q" role="status"></div><div class="p"><button id="o" hidden>Oírla</button><span id="n"></span></div></div></main>
+<script>(function(){
+var F=[['Yo','Lo dijo otra persona.','No niegas que se dijera. Niegas que fueras tú.'],['no','Lo niegas, y con fuerza.','Alguien insiste en que lo dijiste, y le cortas.'],['dije','Quizá lo diste a entender.','No salió de tu boca, pero pudiste escribirlo o insinuarlo.'],['que',null],['Ana','Fue otra persona.','El dinero falta, pero no acusabas a Ana.'],['tomó','Hizo otra cosa con él.','Tal vez lo pidió prestado, o lo guardó.'],['ese','Era otro dinero.','Ana tomó dinero, pero no ese.'],['dinero','Se llevó otra cosa.','Ana tomó algo, pero no eso.']];
+var f=document.getElementById('f'),q=document.getElementById('q'),o=document.getElementById('o'),n=document.getElementById('n'),cur=-1,vi={},voz=null,S=window.speechSynthesis;
+F.forEach(function(x,i){var e=document.createElement(x[1]?'button':'span');e.textContent=x[0];if(!x[1])e.style.color='#626977';else e.onclick=function(){pon(i);dila();};f.appendChild(e);});
+function pon(i){cur=i;vi[i]=1;f.classList.add('on');[].forEach.call(f.children,function(b,j){b.classList.toggle('si',j===i);b.classList.toggle('ya',!!vi[j]);if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',j===i);});q.innerHTML='<b></b><span></span>';q.firstChild.textContent=F[i][1];q.lastChild.textContent=F[i][2];
+  var k=Object.keys(vi).length;n.textContent=k===7?'Siete sentidos con las mismas palabras. En la voz también hay mensaje.':k+' de 7 sentidos';}
+// La voz del aparato, si tiene una en español: antes, la palabra más lenta y aguda, y después
+function busca(){if(!S)return;var L=S.getVoices().filter(function(v){return /^es/i.test(v.lang);});voz=L.filter(function(v){return v.localService;})[0]||null;o.hidden=!voz;}
+function dila(){if(!voz||cur<0)return;S.cancel();[[F.slice(0,cur),1,1,.75],[[F[cur]],.72,1.45,1],[F.slice(cur+1),1,.95,.7]].forEach(function(p){var t=p[0].map(function(x){return x[0];}).join(' ');if(!t)return;var u=new SpeechSynthesisUtterance(t);u.voice=voz;u.lang=voz.lang;u.rate=p[1];u.pitch=p[2];u.volume=p[3];S.speak(u);});}
+o.onclick=function(){if(cur<0)pon(0);dila();};busca();if(S)S.onvoiceschanged=busca;n.textContent='Cambia lo que quiere decir.';
+addEventListener('pagehide',function(){if(S)S.cancel();});addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage({bivoo:'salir'},'*');});parent.postMessage({bivoo:'lista'},'*');
+})();</script></body></html>

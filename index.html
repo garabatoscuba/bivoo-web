@@ -168,6 +168,12 @@ main:not(.fija) .pan:has(.qh) .an{grid-template-columns:minmax(0,1fr);gap:34px}m
 /* Con el código de un estudiante, el pie se aparta para que quepa el saludo */
 .otro .mi-pie{display:none}.otro .col{bottom:10px}.otro .med .fila{margin-top:14px}.otro .nota{margin-top:8px}
 @media (max-height:540px){.otro form{gap:8px}.otro .med .fila{margin-top:4px}.otro .nota{margin-top:2px}.otro .fin{padding-top:0}}
+.mu{height:100%}.mf{position:relative;background:#121418;overflow:hidden}.mf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}.mf.v iframe{opacity:1}.pan .mf .esp{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:20px;max-width:none;color:#A3A9B3;font-size:17px}.mf.v .esp{visibility:hidden}
+.pan:has(.mu){overflow:hidden}main .pan:has(.mu) h2{font-size:clamp(28px,2.7vw,40px)}.mx p{font-size:18px;margin:12px 0 20px;max-width:30ch}
+main.fija .pan:has(.mu){padding:0}main.fija .mu{display:block}main.fija .pan>.mu>.mx{position:absolute;left:var(--lx);top:var(--ly);width:min(300px,23vw);margin:0}main.fija .pan>.mu>.mf{position:absolute;left:calc(var(--lx) + min(300px,23vw) + 26px);right:0;top:0;bottom:0;margin:0;height:auto;align-self:stretch}
+main:has(.pan.v .mu) .vol{z-index:9}main.fija:has(.pan.v .mu) .vol{right:auto;left:var(--lx);top:24px;bottom:auto}
+main:not(.fija) .pan:has(.mu){padding:0}main:not(.fija) .mu{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%}main:not(.fija) .mx{padding:12px 16px 10px}main:not(.fija) .mx .logo-p{display:none}main:not(.fija) .mx .ya{display:none}main:not(.fija) .mx p{margin:10px 0 0;font-size:15.5px;line-height:1.35;max-width:none}main:not(.fija) .pan:has(.mu) h2{font-size:25px;padding-right:120px}main:not(.fija):has(.pan.v .mu) .vol{top:8px;right:12px;left:auto;bottom:auto;min-height:40px}
+@media (max-height:540px) and (min-aspect-ratio:1/1){main.fija .pan>.mu>.mx{top:14px;width:24vw}main.fija .pan>.mu>.mx .logo-p{visibility:hidden;height:40px}main.fija .pan>.mu>.mx p{font-size:15px;margin:6px 0 10px}main.fija .pan>.mu>.mf{left:calc(var(--lx) + 24vw + 12px)}main.fija .pan:has(.mu) h2{font-size:23px}main.fija:has(.pan.v .mu) .vol{top:10px}}
 </style></head><body>
 <svg id="cielo" aria-hidden="true"></svg>
 <main id="todo"><a class="logo" href="./" aria-label="Bivoo, inicio"><svg aria-hidden="true" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328.63 128.09">
@@ -366,38 +372,13 @@ function bvSaluda(){bvPone=null;bvMira={x:0,y:0};bvCaraDe=bvMat='';bvMovio=Date.
   // Se le ocurre una: nunca la misma dos veces seguidas, y con descanso entre una y otra
   if(Date.now()<bvLuego)return;var L=BV_IDEAS.filter(function(n){return n!==bvUltima;}),n=bvUltima=L[Math.floor(Math.random()*L.length)];
   setTimeout(function(){if(!bvCaraDe&&poAbierta&&!VM&&Date.now()>=bvDesc)bvPon(n,3500);},500);},4000+Math.random()*3500);})();
-/* Lo que hace cada bola. TX: el texto y los mandos de cada materia. FO: su dibujo. HAZ: lo que los une, al abrirse */
-var TX={
-  'fisica-nuclear':['Cada átomo de carbono tiene 6 protones. Los neutrones pueden cambiar: quita o pon.','<div class="op"><button data-n="-1" aria-label="Quitar un neutrón">Quitar</button><button data-n="1" aria-label="Poner un neutrón">Poner</button></div>'],
-  psicologia:['Dale un golpe a esta neurona.','<div class="op"><button data-g="0">Golpe flojo</button><button data-g="1">Golpe fuerte</button></div>'],
-  quimica:['Para que algo reaccione hay que subir un monte de energía. Empuja la bola.','<input type="range" min="0" max="100" value="0" aria-label="Energía"><label class="chk"><input type="checkbox">Poner un catalizador</label>'],
-  microbiologia:['Esto es piel de cebolla en el microscopio. Enfócala.','<input type="range" min="0" max="100" value="16" aria-label="Enfocar">'],
-  comunicacion:['Una boca por dentro. Toca una vocal: mira qué hace la lengua y escucha.','<div class="op">'+'aeiou'.split('').map(function(v){return '<button data-v="'+v+'" aria-pressed="'+(v==='a')+'">'+v+'</button>';}).join('')+'</div>']};
-var FO={'fisica-nuclear':'<svg viewBox="-155 -155 310 310" aria-hidden="true"></svg>',quimica:'<svg viewBox="-25 -10 450 450" aria-hidden="true"></svg>',psicologia:'<img src="img/neurona.webp" alt="Una neurona" style="object-position:3% 50%"><span class="chi"></span>',microbiologia:'<img src="img/micro.webp" alt="Células de cebolla">',comunicacion:'<img src="img/voz-a.webp" alt="La boca al decir la a">'};
-// Tablas NUBASE2026 (las de Física nuclear): neutrones del carbono y lo que tarda en quedar la mitad
-var CAR={3:'126,5 milisegundos',4:'19,3 segundos',5:'20,3 minutos',6:0,7:0,8:'5697 años',9:'2,45 segundos',10:'750 milisegundos'};
-var HAZ={
-  'fisica-nuclear':function(P,di){var n=6,g=P.querySelector('figure svg');function pon(){var h='',i,a,r,A=6+n,L=[],O=[];for(i=0;i<A;i++)O.push([(i*.7549)%1,i]);O.sort(function(x,z){return x[0]-z[0];});O=O.slice(0,6).map(function(x){return x[1];});for(i=0;i<A;i++){var esP=O.indexOf(i)>=0;a=i*2.39996;r=25*Math.sqrt(i+.25);L.push([r*Math.cos(a),r*Math.sin(a),esP]);}
-      L.reverse().forEach(function(b){h+='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="25" fill="'+(b[2]?'#D9534A':'#5F7FB5')+'" stroke="#0d1016" stroke-width="2"/><text x="'+b[0].toFixed(1)+'" y="'+(b[1]+7).toFixed(1)+'" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">'+(b[2]?'+':'')+'</text>';});
-      g.innerHTML=h;di('<b>Carbono-'+A+'</b>, con '+n+' neutrones. '+(CAR[n]?'Se deshace: en '+CAR[n]+' queda la mitad.':'Es estable: no se deshace.'));P.querySelector('[data-n="-1"]').disabled=n===3;P.querySelector('[data-n="1"]').disabled=n===10;}
-    P.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){n=Math.max(3,Math.min(10,n+ +b.dataset.n));pon();};});pon();},
-  psicologia:function(P,di){var c=P.querySelector('.chi'),im=null;di('');P.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){var f=b.dataset.g==='1';if(im)im.cancel();
-      im=c.animate(f?[{opacity:0,transform:'translateX(-6%) scale(.5)'},{opacity:1,transform:'translateX(-6%) scale(1)',offset:.25},{opacity:1,transform:'translateX(150%) scale(.9)'}]:[{opacity:0,transform:'translateX(-6%) scale(.3)'},{opacity:.5,transform:'translateX(-6%) scale(.55)',offset:.35},{opacity:0,transform:'translateX(-6%) scale(.4)'}],{duration:f?1500:1000,easing:'ease-in-out'});
-      di(f?'<b>Dispara.</b> El impulso corre por el axón, y sale igual de fuerte aunque golpees más.':'<b>No dispara.</b> El golpe no llega al umbral y se apaga ahí mismo.');};});},
-  quimica:function(P,di){var g=P.querySelector('figure svg'),e=P.querySelector('[type=range]'),k=P.querySelector('[type=checkbox]'),t=0;
-    function H(){return k.checked?92:165;}function y(x){var u=Math.max(0,Math.min(1,(x-120)/170));return 265+45*u*u*(3-2*u)-(H()+22)*Math.exp(-Math.pow((x-200)/46,2));}
-    function pinta(x){var d='',i;for(i=-30;i<=430;i+=5)d+=(d?'L':'M')+i+' '+y(i).toFixed(1);g.innerHTML='<path d="'+d+'L430 450L-30 450Z" fill="#2F5FA8" opacity=".45"/><path d="'+d+'" fill="none" stroke="#7FB0F5" stroke-width="5" stroke-linecap="round"/><circle cx="'+x+'" cy="'+(y(x)-21)+'" r="18" fill="#F9C846"/><text x="105" y="330" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">antes</text><text x="305" y="352" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">después</text>';}
-    function va(){cancelAnimationFrame(t);var E=e.value*1.8,x=70,b=y(70);while(x<200&&b-y(x)<E)x+=1;if(x<200){pinta(x);di(+e.value?'Con esa energía no llega arriba. '+(k.checked?'Un poco más.':'Dale más, o pon un catalizador.'):'');return;}
-      var z=performance.now();(function f(n){var u=Math.min(1,Math.max(0,(n-z)/1100));if(!g.isConnected)return;pinta(200+125*u*u*(3-2*u));if(u<1)t=requestAnimationFrame(f);})(z);di('<b>Reaccionó.</b> Pasó la cima y bajó sola.'+(k.checked?' El catalizador no empuja: abre un paso más bajo.':''));}
-    e.oninput=va;k.onchange=function(){e.value=0;va();};va();},
-  microbiologia:function(P,di){var e=P.querySelector('[type=range]'),im=P.querySelector('img');e.oninput=function(){var d=Math.abs(e.value-64)/64;im.style.filter=d<.03?'none':'blur('+(d*9).toFixed(1)+'px)';di(d<.05?'<b>Nítido.</b> Esa mancha es el núcleo de la célula.':d<.25?'Casi.':'Borroso. Mueve la barra.');};e.oninput();},
-  comunicacion:function(P,di){var im=P.querySelector('img'),D={a:'La lengua baja y la boca se abre.',e:'La lengua sube un poco hacia delante.',i:'La lengua sube del todo, cerca de los dientes.',o:'La lengua se va atrás y los labios se redondean.',u:'La lengua atrás y arriba, con los labios casi cerrados.'};di('');'eiou'.split('').forEach(function(v){new Image().src='img/voz-'+v+'.webp';});
-    P.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var v=b.dataset.v;P.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});im.src='img/voz-'+v+'.webp';im.alt='La boca al decir la '+v;di(D[v]);suena(v);};});}};
-// La vocal: un zumbido como el de las cuerdas, pasado por las resonancias de la boca (las cifras de «Tu voz por dentro»)
-var AU=null,VOC={a:[699,1471],e:[457,1926],i:[313,2200],o:[495,1070],u:[349,877]};
-function suena(v){try{AU=AU||new (window.AudioContext||window.webkitAudioContext)();AU.resume();var t=AU.currentTime+.02,o=AU.createOscillator(),s=AU.createGain();o.type='sawtooth';o.frequency.setValueAtTime(124,t);o.frequency.linearRampToValueAtTime(108,t+.8);
-  s.gain.setValueAtTime(0,t);s.gain.linearRampToValueAtTime(.5,t+.06);s.gain.setValueAtTime(.5,t+.55);s.gain.linearRampToValueAtTime(0,t+.8);s.connect(AU.destination);
-  VOC[v].concat(2600).forEach(function(f,i){var b=AU.createBiquadFilter(),g=AU.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=[7,11,12][i];g.gain.value=[.9,.55,.16][i];o.connect(b);b.connect(g);g.connect(s);});o.start(t);o.stop(t+.85);}catch(e){}}
+/* Lo que enseña cada materia: una de sus aplicaciones, la de verdad (apps/, la arma muestras.js). Se baja al tocar su bola. [frase, aplicación] */
+var AP={'fisica-nuclear':['Gira el núcleo, cámbiale las piezas y pártelo. Los datos son de verdad.','nucleo'],psicologia:['Dale un golpe a una neurona y sigue la señal hasta la siguiente.','neurona'],quimica:['Los 118 elementos. Toca uno y mira cómo reparte sus electrones.','tabla'],
+  microbiologia:['Un microscopio entero, con diecisiete preparaciones. Cambia de objetivo, enfoca y busca.','microscopio'],comunicacion:['Una sola frase dice cosas distintas según la palabra que marques.','sentidos']};
+function APP(P,k){var a=AP[k],F=P.querySelector('.mf'),f,t;function pon(n){if(f)f.remove();F.classList.remove('v');clearTimeout(t);f=document.createElement('iframe');f.title='Aplicación de '+P.querySelector('h2').textContent;f.allow='microphone; autoplay';f.src='apps/'+n+'.html';F.appendChild(f);APP.f=f;
+    t=setTimeout(function(){F.querySelector('.esp').textContent='Tarda más de lo normal. Puede ser la conexión.';},9000);APP.lista=function(){clearTimeout(t);F.classList.add('v');};}
+  APP.pon=pon;setTimeout(function(){if(F.isConnected)pon(a[1]);},reducir?0:450);}
+addEventListener('message',function(e){if(!APP.f||e.source!==APP.f.contentWindow||!e.data)return;if(e.data.bivoo==='lista')APP.lista();if(e.data.bivoo==='salir')vuelve();});
 /* Las de filosofía preguntan y contestan a lo que elijas. Salen del ejemplo de su ficha; la de Lo económico, de Practicar. En borrador, como las fichas */
 var DU={
   conocimiento:['Miras un reloj de pared: las tres. Y son las tres. Pero el reloj lleva parado desde ayer.','¿Sabías la hora?',['Sí, acerté','Acertaste por casualidad. ¿Dirías que alguien sabe un número de lotería porque le tocó?'],['No la sabía','Entonces acertar no basta: para saber hace falta una buena razón.']],
@@ -467,7 +448,7 @@ var ES=[function(M){M.innerHTML='<svg viewBox="-200 -200 400 400"><g class="fue 
 function duda(M,q){M.innerHTML='<div class="haz">'+(q[0]?'<p class="ej">'+q[0]+'</p>':'')+'<strong>'+q[1]+'</strong><div class="op">'+q.slice(2).map(function(o){return '<button aria-pressed="false">'+o[0]+'</button>';}).join('')+'</div><p class="di" role="status"></p></div>';
   M.querySelectorAll('.op button').forEach(function(b,i){b.onclick=function(){M.querySelectorAll('.op button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});M.querySelector('.di').textContent=q[2+i][1];};});}
 function panel(t,k){var H=function(x){return '<h2 tabindex="-1">'+x+'</h2>';},E=function(){return '<button type="button" class="ya" data-bajar>Descargar Bivoo</button>';},b;
-  if(t==='m'){b=MA[k];return ['','<div class="mt"><div>'+H(b[0])+'<p>'+TX[b[3]][0]+'</p><div class="haz enf">'+TX[b[3]][1]+'<p class="di" role="status"></p></div>'+E()+'</div><figure>'+FO[b[3]]+'</figure></div>',function(P){HAZ[b[3]](P,function(x){P.querySelector('.di').innerHTML=x;});}];}
+  if(t==='m'){b=MA[k];return ['','<div class="mu"><div class="mx">'+H(b[0])+'<p>'+AP[b[3]][0]+'</p>'+E()+'</div><div class="mf"><p class="esp">Un momento…</p></div></div>',function(P){APP(P,b[3]);}];}
   if(t==='f'){b=FI[k];return [b[5],'<div class="mt lar"><div>'+H(b[1])+'<div class="du"></div>'+E()+'</div>'+(ICO[b[6]==='$'?'peso':b[6]]?ico(b[6]==='$'?'peso':b[6],null,0,0,'currentColor'):'')+'</div>',function(P){duda(P.querySelector('.du'),DU[b[0]]);}];}
   return [AZ[k][3],'<div class="an">'+[
     '<div>'+H('Un mapa, no una lista')+''+PASOS()+'</div><div class="me esc"></div>',
@@ -482,7 +463,7 @@ function abre(g,de){todo.classList.remove('entra');if(g.dataset.t==='s'){entra()
   if(p[2])p[2](pan);
   if(!sigue)try{history.pushState({bola:1},'');}catch(x){}}
 todo.addEventListener('click',function(e){var b=e.target.closest('[data-bajar]');if(b)abre(mapa.querySelector('.azu[data-k="2"]'),todo.classList.contains('den')?'sigue':b);});
-function cierra(){if(!todo.classList.contains('den')){sale();return;}pan.classList.remove('v');todo.classList.remove('den','color');quieto();if(ult)ult.focus({preventScroll:true});}
+function cierra(){if(!todo.classList.contains('den')){sale();return;}pan.classList.remove('v');todo.classList.remove('den','color');if(APP.f){var af=APP.f;APP.f=null;setTimeout(function(){af.remove();},900);}quieto();if(ult)ult.focus({preventScroll:true});}
 // «Volver al mapa», Escape y el botón de atrás del teléfono hacen lo mismo
 function vuelve(){if(history.state&&history.state.bola)history.back();else cierra();}
 vol.addEventListener('click',vuelve);addEventListener('popstate',cierra);addEventListener('keydown',function(e){if(e.key==='Escape')vuelve();});
