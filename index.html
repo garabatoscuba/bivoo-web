@@ -477,8 +477,7 @@ function limpio(t){t=String(t||'');return t.slice(t.lastIndexOf('#')+1).toUpperC
 function bonito(c){return c.slice(0,5)+'-'+c.slice(5);}
 function pinta(t,d){vez++;todo.classList.toggle('otro',t!==INI);med.textContent='';quien.textContent='';var h=el('h1',med,t);h.tabIndex=-1;el('p',med,d,'dice');return h;}
 var INI='Entrar es acercarse';
-function inicio(){pinta(FR[fr][0],FR[fr][1]);todo.classList.remove('otro');var f=el('div',med,null,'fil-b');el('button',f,'Profundizar un poco','ya').onclick=function(){abre(mapa.querySelector('.azu[data-k="0"]'),this);};el('button',f,'Descargar Bivoo','otra').dataset.bajar='';dibuja();
-  if(ALUMNOS)chico(quien,'Tengo un código','Me lo dio mi profe',function(){codigo();});}
+function inicio(){pinta(FR[fr][0],FR[fr][1]);todo.classList.remove('otro');var f=el('div',med,null,'fil-b');el('button',f,'Cómo es','ya').onclick=function(){abre(mapa.querySelector('.azu[data-k="0"]'),this);};el('button',f,'Descargar Bivoo','otra').dataset.bajar='';dibuja();}
 function codigo(mal){todo.classList.remove('entra');pinta('Tu código','El que te dio tu profe: diez letras y números.');var f=el('form',med),l=el('label',f,'Código'),i=el('input',l),b=el('button',f,'Seguir','ya'),n=el('p',f,mal||'','nota');b.type='submit';i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','characters');n.setAttribute('role','status');i.focus({preventScroll:true});
   f.addEventListener('submit',function(e){e.preventDefault();var c=limpio(i.value);if(c.length!==10){n.textContent='El código tiene 10 letras y números.';i.focus();return;}mira(c);});chico(quien,'Volver','',inicio);}
 function mira(c){todo.classList.remove('entra');pinta('Un momento…','Buscando tu Bivoo.');var v=vez;
