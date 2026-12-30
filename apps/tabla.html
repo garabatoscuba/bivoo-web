@@ -7,7 +7,7 @@
 @font-face{font-family:"Orbita Sup Serif";src:local("Cambria"),local("Noto Serif"),local("NotoSerif-Regular"),local("NotoSerif");unicode-range:U+00B2-00B3,U+00B9,U+2070-209F}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:var(--papel);color:var(--tinta);font:400 14px/20px var(--font-mapa);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
 button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--foco);outline-offset:2px}#extra{display:flex;gap:8px;justify-content:flex-end;padding:8px 12px}#extra:empty{display:none}#caja{position:relative;flex:1;min-height:0;overflow:hidden}.tu-leer{display:none!important}</style></head>
-<body><div id="extra"></div><div id="caja"></div><script>(window.ORBITA_TEMAS={})["fisica-nuclear"]={};ORBITA_TEMAS["quimica"]=ORBITA_TEMAS["quimica"]||{};
+<body><style>.tu-lado{background:none!important;border-color:transparent!important}</style><div id="extra"></div><div id="caja"></div><script>(window.ORBITA_TEMAS={})["fisica-nuclear"]={};ORBITA_TEMAS["quimica"]=ORBITA_TEMAS["quimica"]||{};
 /* Física nuclear: el mapa para estudiantes de la carrera. Empieza por el piloto, «El núcleo: estabilidad y desintegración».
    Lo que es solo de este tema: sus colores, el árbol de bolas, la flor del núcleo y las fichas (contenido.json, que armar.js
    mete aquí al armar la página y cuyas fórmulas, en LaTeX, convierte en dibujos). Cómo se hace un tema: temas/README.md.
@@ -1129,8 +1129,8 @@ function lee(t){t=String(t).replace(/\s/g,'').replace(',','.');return t!==''&&is
 // Un número entre 0 y 1 que parece al azar pero es siempre el mismo para i
 function az(i){var x=Math.sin(i*12.9898+4.1)*43758.5453;return x-Math.floor(x);}
 // Los colores del laboratorio, y su fondo con la bola: los usan también las cuatro aplicaciones
-function tono(osc){return osc?{tra:'rgba(212,229,242,.80)',cuerpo:'#47515b',tenue:'#8d98a3',acento:'#e98a4b',fondo:'#14171a',bola:'#262c32',vidrio:'rgba(205,226,242,.09)',agua:[120,182,224,.42]}:{tra:'rgba(62,86,106,.82)',cuerpo:'#eef1f3',tenue:'#7f8c97',acento:'#e07b39',fondo:'#eef2f4',bola:'#fbfcfd',vidrio:'rgba(255,255,255,.5)',agua:[112,176,222,.42]};}
-function fondo(F,x,y,r,ym){var k=tono(F.oscuro),c=F.c,W=F.W,H=F.H,g=c.createRadialGradient(W*.38,H*.3,H*.08,W/2,H*.42,Math.max(W,H)*.85),o=F.oscuro;g.addColorStop(0,o?'#2d343a':'#fcfdfd');g.addColorStop(1,o?'#14171a':'#dde5e9');c.fillStyle=g;c.fillRect(0,0,W,H);
+function tono(osc){return osc?{tra:'rgba(212,229,242,.80)',cuerpo:'#47515b',tenue:'#8d98a3',acento:'#e98a4b',fondo:'#121418',bola:'#262c32',vidrio:'rgba(205,226,242,.09)',agua:[120,182,224,.42]}:{tra:'rgba(62,86,106,.82)',cuerpo:'#eef1f3',tenue:'#7f8c97',acento:'#e07b39',fondo:'#eef2f4',bola:'#fbfcfd',vidrio:'rgba(255,255,255,.5)',agua:[112,176,222,.42]};}
+function fondo(F,x,y,r,ym){var k=tono(F.oscuro),c=F.c,W=F.W,H=F.H,g=c.createRadialGradient(W*.38,H*.3,H*.08,W/2,H*.42,Math.max(W,H)*.85),o=F.oscuro;g.addColorStop(0,o?'#121418':'#fcfdfd');g.addColorStop(1,o?'#121418':'#dde5e9');c.fillStyle=g;c.fillRect(0,0,W,H);
   // La mesa: un plano que viene hacia quien mira
   if(ym!=null&&ym<H){g=c.createLinearGradient(0,ym,0,H);g.addColorStop(0,o?'#2a2f34':'#cfd7dc');g.addColorStop(.35,o?'#343a40':'#e6ebee');g.addColorStop(1,o?'#22262a':'#d3dbe0');c.fillStyle=g;c.fillRect(0,ym,W,H-ym);c.fillStyle=o?'rgba(255,255,255,.10)':'rgba(255,255,255,.95)';c.fillRect(0,ym,W,1.5);}return k;}
 // La sombra que una pieza deja en la mesa; col, si el líquido la tiñe

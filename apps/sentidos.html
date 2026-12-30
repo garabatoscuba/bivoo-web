@@ -1,24 +1,72 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bivoo</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101319;color:#ECEEF1;font:400 18px/1.45 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
-main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,3.4vh,34px) clamp(16px,4vw,56px)}
-.a{margin:0;color:#A3A9B3;font-size:clamp(16px,1.7vw,20px);text-align:center;text-wrap:balance}
-#f{align-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .28em;font-size:clamp(33px,5.3vw,92px);line-height:1.22;font-weight:500;letter-spacing:-.02em}
-#f button{padding:0 .06em;color:#7F8794;font-weight:500;transition:color .45s,transform .6s cubic-bezier(.2,.8,.2,1),text-shadow .6s;transform-origin:50% 72%}
-#f button:hover{color:#C3C8D0}#f button.si{color:#FFD45C;transform:scale(1.2);text-shadow:0 0 .5em #ffb43a66;margin:0 .1em}#f.on button:not(.si){color:#626977}#f button.ya:not(.si){text-decoration:underline;text-decoration-color:#FFD45C88;text-decoration-thickness:.05em;text-underline-offset:.16em}
-#q{min-height:7.4em;text-align:center;max-width:760px;margin:0 auto;display:grid;align-content:start;justify-items:center;gap:6px}#q b{font-size:clamp(21px,2.5vw,32px);line-height:1.25;font-weight:600;text-wrap:balance}#q span{color:#C3C8D0;font-size:clamp(16px,1.5vw,19px);text-wrap:balance}
-#q>*{animation:e .6s both}@keyframes e{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){#q>*{animation:none}#f button{transition:none}}
-.p{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;color:#A3A9B3;font-size:16px}#o{min-height:44px;padding:0 20px;border:1.5px solid #6b7280;border-radius:999px;font-weight:600;color:#ECEEF1}#o:hover{border-color:#fff}[hidden]{display:none!important}</style></head>
-<body><main><p class="a">Una sola frase. Toca la que quieras decir más fuerte.</p><div id="f"></div><div><div id="q" role="status"></div><div class="p"><button id="o" hidden>Oírla</button><span id="n"></span></div></div></main>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#121418;color:#ECEEF1;font:400 17px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;padding:0}:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:10px}[hidden]{display:none!important}h1,h2,p,dl,dd{margin:0}
+main{min-height:100%;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(16px,3.6vh,36px);padding:clamp(14px,13.5vh - 60px,140px) clamp(18px,4.5vw,56px) 24px}
+nav{display:flex;gap:4px clamp(18px,3vw,38px);flex-wrap:wrap}nav button{min-height:44px;color:#A3A9B3;font-weight:600;font-size:17px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}nav button:hover{color:#fff}nav button[aria-current]{color:#fff;border-color:#FFD45C}nav i{font-style:normal;margin-right:.45em;color:#FFD45C}
+#g{color:#C3C8D0;max-width:60ch;text-wrap:pretty}#p{font-size:clamp(21px,2.3vw,31px);line-height:1.25;font-weight:600;min-height:1.3em;text-wrap:balance}#p small{display:block;font-size:15px;font-weight:600;color:#A3A9B3;margin-bottom:4px}
+#f{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .24em;font-size:clamp(29px,4.9vw,64px);line-height:1.28;font-weight:500;letter-spacing:-.015em}
+#f>*{padding:0 .05em;color:#9AA2AF;transition:color .4s,text-shadow .6s}#f button:not(.si):not(:disabled):hover{color:#ECEEF1}#f button:disabled{cursor:default}#f .ya:not(.si){text-decoration:underline;text-decoration-color:#FFD45C99;text-decoration-thickness:.045em;text-underline-offset:.16em}#f .si{color:#FFD45C;font-weight:700;text-shadow:0 0 .5em #ffb43a55}#f.on>:not(.si){color:#7D8593}
+#v{display:flex;align-items:center;gap:16px;margin-top:10px}canvas{height:44px;flex:1;min-width:0;max-width:520px}.b{min-height:44px;padding:0 20px;border:1.5px solid #6b7280;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}.b:hover{border-color:#fff}.b.s{background:#ECEEF1;color:#17191D;border-color:#ECEEF1}.b.s:hover{background:#fff}
+#r{min-height:11.2em}#r>*{animation:e .5s both}@keyframes e{from{opacity:0;transform:translateY(6px)}}#r h2{font-size:clamp(20px,2.1vw,27px);line-height:1.3;font-weight:700;margin-bottom:10px;text-wrap:balance}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;max-width:720px}dt{color:#A3A9B3;font-weight:600}dd{color:#ECEEF1}#r p{color:#C3C8D0;max-width:58ch;text-wrap:pretty}#r p+p{margin-top:8px}.z{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:16px}.z span{color:#A3A9B3;font-size:16px}
+.op{display:grid;max-width:640px}.op button{min-height:48px;padding:10px 0;border-top:1px solid #2a2f38;font-weight:600;transition:color .3s}.op button:first-child{border-top:0}.op button:not(:disabled):hover{color:#FFD45C}.op button:disabled{cursor:default;color:#8b93a0}.op .bien:disabled{color:#FFD45C}.op .mal:disabled{text-decoration:line-through}
+@media (max-width:560px){body{font-size:16px}main{gap:14px}nav{gap:0 18px}nav button{font-size:16px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}dt{font-size:15px}#r h2{margin-bottom:8px}}
+@media (max-height:520px){main{gap:12px}#f{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main><nav aria-label="Pasos"><button><i>1</i>Descubre</button><button><i>2</i>Contesta</button><button><i>3</i>Adivina</button></nav>
+<p id="g"></p><p id="p" role="status"></p>
+<section><div id="f" role="group" aria-label="La frase"></div><div id="v"><button id="o" class="b">Oírla</button><canvas id="c" aria-hidden="true"></canvas></div></section>
+<section id="r" role="status"></section></main>
 <script>(function(){
-var F=[['Yo','Lo dijo otra persona.','No niegas que se dijera. Niegas que fueras tú.'],['no','Lo niegas, y con fuerza.','Alguien insiste en que lo dijiste, y le cortas.'],['dije','Quizá lo diste a entender.','No salió de tu boca, pero pudiste escribirlo o insinuarlo.'],['que',null],['Ana','Fue otra persona.','El dinero falta, pero no acusabas a Ana.'],['tomó','Hizo otra cosa con él.','Tal vez lo pidió prestado, o lo guardó.'],['ese','Era otro dinero.','Ana tomó dinero, pero no ese.'],['dinero','Se llevó otra cosa.','Ana tomó algo, pero no eso.']];
-var f=document.getElementById('f'),q=document.getElementById('q'),o=document.getElementById('o'),n=document.getElementById('n'),cur=-1,vi={},voz=null,S=window.speechSynthesis;
-F.forEach(function(x,i){var e=document.createElement(x[1]?'button':'span');e.textContent=x[0];if(!x[1])e.style.color='#626977';else e.onclick=function(){pon(i);dila();};f.appendChild(e);});
-function pon(i){cur=i;vi[i]=1;f.classList.add('on');[].forEach.call(f.children,function(b,j){b.classList.toggle('si',j===i);b.classList.toggle('ya',!!vi[j]);if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',j===i);});q.innerHTML='<b></b><span></span>';q.firstChild.textContent=F[i][1];q.lastChild.textContent=F[i][2];
-  var k=Object.keys(vi).length;n.textContent=k===7?'Siete sentidos con las mismas palabras. En la voz también hay mensaje.':k+' de 7 sentidos';}
-// La voz del aparato, si tiene una en español: antes, la palabra más lenta y aguda, y después
-function busca(){if(!S)return;var L=S.getVoices().filter(function(v){return /^es/i.test(v.lang);});voz=L.filter(function(v){return v.localService;})[0]||null;o.hidden=!voz;}
-function dila(){if(!voz||cur<0)return;S.cancel();[[F.slice(0,cur),1,1,.75],[[F[cur]],.72,1.45,1],[F.slice(cur+1),1,.95,.7]].forEach(function(p){var t=p[0].map(function(x){return x[0];}).join(' ');if(!t)return;var u=new SpeechSynthesisUtterance(t);u.voice=voz;u.lang=voz.lang;u.rate=p[1];u.pitch=p[2];u.volume=p[3];S.speak(u);});}
-o.onclick=function(){if(cur<0)pon(0);dila();};busca();if(S)S.onvoiceschanged=busca;n.textContent='Cambia lo que quiere decir.';
-addEventListener('pagehide',function(){if(S)S.cancel();});addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage({bivoo:'salir'},'*');});parent.postMessage({bivoo:'lista'},'*');
+// Cada palabra: [palabra, lo que dice la frase, qué niegas, qué das a entender, lo que te preguntan después, la pregunta a la que contesta]
+var F=[['Yo','Lo dijo otra persona.','Que fueras tú quien lo dijo.','Que alguien sí lo dijo.','«¿Y quién lo dijo?»','«Me han contado que fuiste tú quien acusó a Ana.»'],
+['no','Lo niegas, y con fuerza.','Todo, sin dejar nada abierto.','Que ya te insistieron y no vas a cambiar de respuesta.','«Está bien, te creo.»','«Sí que lo dijiste. Te oí.»'],
+['dije','Quizá lo diste a entender.','Haberlo dicho con palabras.','Que pudiste pensarlo, escribirlo o insinuarlo.','«Pero lo piensas, ¿no?»','«¿Se lo dijiste así, con todas las letras?»'],['que',null],
+['Ana','Fue otra persona.','Que la persona fuera Ana.','Que alguien tomó ese dinero, pero no ella.','«¿Y quién fue?»','«¿La persona que nombraste fue Ana?»'],
+['tomó','Hizo otra cosa con él.','Que se lo llevara.','Que quizá lo pidió prestado, o lo guardó.','«¿Qué hizo con él?»','«¿Dijiste que Ana se llevó ese dinero?»'],
+['ese','Era otro dinero.','Que fuera ese dinero en concreto.','Que Ana tomó dinero, pero otro.','«¿Cuál tomó, entonces?»','«¿Dijiste que Ana tomó el dinero del alquiler?»'],
+['dinero','Se llevó otra cosa.','Que lo que tomó fuera dinero.','Que Ana tomó algo distinto.','«¿Qué se llevó, si no fue dinero?»','«¿Dijiste que lo que tomó Ana era dinero?»']];
+var $=function(x){return document.getElementById(x);},f=$('f'),r=$('r'),g=$('g'),p=$('p'),o=$('o'),c=$('c'),K=[0,1,2,4,5,6,7],paso=0,cur=-1,vi={},orden=[],pos=0,bien=0,fallo=false,hecha=false,suena=-1,nav=document.querySelectorAll('nav button');
+function el(t,q,x,k){var e=document.createElement(t);if(x)e.textContent=x;if(k)e.className=k;q.appendChild(e);return e;}
+function mezcla(L){L=L.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t;}return L;}
+F.forEach(function(x,i){var e=el(x[1]?'button':'span',f,x[0]);if(x[1])e.onclick=function(){toca(i);};});
+function marca(i){cur=i;f.classList.toggle('on',i>=0);[].forEach.call(f.children,function(b,j){b.classList.toggle('si',j===i);b.classList.toggle('ya',paso===0&&!!vi[j]);if(b.tagName==='BUTTON'){if(paso<2)b.setAttribute('aria-pressed',j===i);else b.removeAttribute('aria-pressed');b.disabled=paso===2||(paso===1&&hecha);}});}
+function pregunta(a,b){p.innerHTML='';p.hidden=!b;if(b){el('small',p,a);p.appendChild(document.createTextNode(b));}}
+function sigue(tx,fn,al){var z=el('div',r,null,'z');el('button',z,tx,'b s').onclick=fn;if(al)el('span',z,al);}
+function abre(n){paso=n;[].forEach.call(nav,function(b,i){if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});calla();pos=bien=0;orden=mezcla(K);dibuja(null);[descubre,contesta,adivina][n]();}
+[].forEach.call(nav,function(b,i){b.onclick=function(){abre(i);};});
+function toca(i){if(paso===0){vi[i]=1;marca(i);dila(i);ficha(i);}else if(paso===1)responde(i);}
+
+function descubre(){g.textContent='Falta dinero y te preguntan qué dijiste de Ana. Contestas siempre con estas palabras. Toca una para decirla más fuerte, y mira cómo cambia lo que dices.';pregunta();marca(-1);r.innerHTML='';el('h2',r,'Sin resaltar nada, solo niegas haber acusado a Ana.');el('p',r,'Hay siete palabras que puedes resaltar, y siete respuestas distintas.');}
+function ficha(i){var x=F[i],k=Object.keys(vi).length;r.innerHTML='';el('h2',r,x[1]);var d=el('dl',r);[['Lo que niegas',x[2]],['Lo que das a entender',x[3]],['Lo que te dirán después',x[4]]].forEach(function(y){el('dt',d,y[0]);el('dd',d,y[1]);});
+  if(k===7)sigue('Ahora contesta tú',function(){abre(1);},'Ya conoces las siete.');else{var z=el('div',r,null,'z');el('span',z,k+' de 7');}}
+
+function contesta(){g.textContent='Te dicen algo y contestas con la misma frase. ¿Qué palabra tienes que resaltar para que la respuesta encaje?';ronda();}
+function ronda(){fallo=hecha=false;marca(-1);dibuja(null);pregunta((pos+1)+' de 7',F[orden[pos]][5]);r.innerHTML='';el('p',r,'Toca la palabra en la frase.');}
+function responde(i){var k=orden[pos];if(hecha)return;hecha=i===k;marca(i);dila(i);r.innerHTML='';
+  if(!hecha){fallo=true;el('h2',r,'Así contestas a otra cosa.');el('p',r,'Resaltando «'+F[i][0]+'» dices: '+F[i][1]+' Encajaría si te hubieran dicho '+F[i][5].replace(/\.»$/,'»')+'.');el('p',r,'Prueba con otra palabra.');return;}
+  if(!fallo)bien++;el('h2',r,'Eso es. '+F[k][1]);el('p',r,'Lo que niegas: '+F[k][2].charAt(0).toLowerCase()+F[k][2].slice(1));el('p',r,'Y te contestan: '+F[k][4]);avanza(ronda,'Ahora, de oído',function(){abre(2);});}
+function avanza(otra,tx,fin){pos++;if(pos<7)sigue('Siguiente',function(){otra();r.scrollIntoView&&scrollTo(0,0);});else sigue(tx,fin,bien+' de 7 a la primera.');}
+
+function adivina(){g.textContent='Ahora no se ve qué palabra resaltan: tienes que oírla. ¿Qué quiere decir?';escucha();}
+function escucha(){fallo=hecha=false;marca(-1);pregunta();var k=orden[pos];dila(k);r.innerHTML='';var L=mezcla([k].concat(mezcla(K.filter(function(x){return x!==k;})).slice(0,2))),d=el('div',r,null,'op');
+  L.forEach(function(i){var b=el('button',d,F[i][1]);b.onclick=function(){if(i===k){if(!fallo)bien++;b.className='bien';acaba(k,d);}else{fallo=true;b.className='mal';b.disabled=true;dila(k);}};});
+  var z=el('div',r,null,'z');el('span',z,(pos+1)+' de 7');}
+function acaba(k,d){hecha=true;marca(k);[].forEach.call(d.children,function(b){b.disabled=true;});r.lastChild.remove();dibuja(k);el('p',r,'La palabra resaltada es «'+F[k][0]+'». Así se contesta a '+F[k][5].replace(/\.»$/,'»')+'.').style.marginTop='10px';avanza(escucha,'Empezar otra vez',function(){vi={};abre(0);});
+  if(pos===7)el('p',r,'Las palabras fueron siempre las mismas. A la parte que la voz resalta se le llama foco, y ahí va lo que quieres que el otro entienda.').style.marginTop='14px';}
+
+// La voz: Emilio Salcedo (Magnific), la de los videos de Garabatos, una toma por palabra en voz/. V: dónde empieza y acaba la palabra resaltada, en segundos,
+// y a cuánto se bajan las demás para que se oiga cuál es: menos cuanto mejor la marca ya la voz. Cada toma se descarga solo cuando se toca
+var V={0:[0,.28,.5],1:[.57,1.23,.85],2:[.42,.76,.6],4:[.93,1.25,.55],5:[1.26,1.74,.65],6:[1.73,2.12,.75],7:[1.63,2.2,.45]},AC=window.AudioContext||window.webkitAudioContext,ac,G={},H={},son,vez=0,t0=0;
+function toma(k){return G[k]||(G[k]=(window.VOCES?Promise.resolve(Uint8Array.from(atob(VOCES[k]),function(c){return c.charCodeAt(0);}).buffer):fetch('voz/'+k+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})).then(function(b){return new Promise(function(si,no){ac.decodeAudioData(b,si,no);});}).then(function(b){H[k]=onda(b,V[k]);return b;}).catch(function(e){delete G[k];throw e;}));}
+function calla(){vez++;suena=-1;if(son){son.onended=null;try{son.stop();}catch(e){}son=null;}}
+function dila(q){if(!AC)return;ac=ac||new AC();ac.resume();calla();var k=q<0?'n':q,yo=vez;toma(k).then(function(b){if(yo!==vez)return;var s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.05,p=V[k],h=g.gain;s.buffer=b;s.connect(g);g.connect(ac.destination);
+  h.setValueAtTime(p&&p[0]>.05?p[2]:1,t);if(p){if(p[0]>.05){h.setValueAtTime(p[2],t+p[0]-.04);h.linearRampToValueAtTime(1,t+p[0]+.01);}h.setValueAtTime(1,t+p[1]);h.linearRampToValueAtTime(p[2],t+p[1]+.06);}
+  s.start(t);son=s;t0=t;suena=k;s.onended=function(){suena=-1;dibuja(k);};(function va(){if(yo!==vez||suena!==k)return;dibuja(k);requestAnimationFrame(va);})();}).catch(function(){if(yo===vez)$('g').textContent='La voz no ha llegado. Puede ser la conexión: toca «Oírla» otra vez.';});}
+// Lo que se dibuja es el volumen de la propia toma, tal como suena; la palabra resaltada, en amarillo
+function onda(b,p){var d=b.getChannelData(0),n=90,L=[],m=0;for(var i=0;i<n;i++){var a=Math.floor(i*d.length/n),z=Math.floor((i+1)*d.length/n),e=0,t=(i+.5)/n*b.duration;for(var j=a;j<z;j+=4)e+=d[j]*d[j];e=Math.sqrt(e*4/(z-a))*(p&&(t<p[0]||t>p[1])?p[2]:1);L.push([e,!!p&&t>=p[0]-.02&&t<=p[1]+.02]);m=Math.max(m,e);}return {L:L.map(function(x){return [x[0]/m,x[1]];}),d:b.duration};}
+function dibuja(k){var w=c.clientWidth,h=c.clientHeight,q=Math.min(2,devicePixelRatio||1),x=c.getContext('2d'),O=k!=null&&H[k];if(!w)return;if(c.width!==Math.round(w*q)){c.width=Math.round(w*q);c.height=Math.round(h*q);}x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);if(!O)return;
+  var va=suena===k?(ac.currentTime-t0)/O.d:1,n=O.L.length,s=w/n,ve=paso<2||hecha;O.L.forEach(function(y,i){var a=Math.max(2,y[0]*h*.94);x.globalAlpha=i/n<=va?1:.28;x.fillStyle=ve&&y[1]?'#FFD45C':'#8b93a0';x.fillRect(i*s,(h-a)/2,Math.max(1,s-1.6),a);});x.globalAlpha=1;}
+o.onclick=function(){dila(paso===2?orden[Math.min(pos,6)-(hecha?(pos===7?0:1):0)]:cur);};o.hidden=!AC;addEventListener('resize',function(){dibuja(null);});
+abre(0);addEventListener('pagehide',calla);addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage({bivoo:'salir'},'*');});parent.postMessage({bivoo:'lista'},'*');
 })();</script></body></html>
